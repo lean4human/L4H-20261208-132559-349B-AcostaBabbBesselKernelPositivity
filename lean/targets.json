@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-132559-349B-AcostaBabbBesselKernelPositivity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For integers $M\\geq1$, define\n$$\nK_M^\\alpha(x)=\\sum_{m=1}^M\\left(1-\\frac{m}{M+1}\\right)j_m^\\alpha J_0(j_mx).\n$$\nSet $K_0^\\alpha(x)=1$. Is $K_M^\\alpha(x)\\geq0$ for every real $0\\leq\\alpha\\leq\\frac12$, every integer $M\\geq1$, and every $x\\in[0,1]$? The zero-mode convention also gives nonnegativity for $M=0$.",
+          "title": "Acosta Babb’s Conjecture 1 on weighted Bessel kernel nonnegativity",
+          "value": "Nonnegativity was the proposed premise for controlling weighted L¹ norms of the truncated Bessel kernels in the paper’s stronger coefficient-existence results. A negative value at two modes decides this premise. The coefficient-existence assertions are independent questions."
+        },
+        "zh": {
+          "statement": "对整数 $M\\geq1$，定义\n$$\nK_M^\\alpha(x)=\\sum_{m=1}^M\\left(1-\\frac{m}{M+1}\\right)j_m^\\alpha J_0(j_mx).\n$$\n另设 $K_0^\\alpha(x)=1$。是否对每个实数 $0\\leq\\alpha\\leq\\frac12$、每个整数 $M\\geq1$ 和每个 $x\\in[0,1]$ 都有 $K_M^\\alpha(x)\\geq0$？按零模约定，$M=0$ 时也有非负性。",
+          "title": "Acosta Babb 猜想 1：加权贝塞尔核的非负性",
+          "value": "原文拟借核的非负性控制截断贝塞尔核的加权 L¹ 范数，以证明更强的系数存在性结论。两个模态即产生负值，足以判定这一前提。相关系数存在性断言是独立问题。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ryan L. Acosta Babb"
+        ],
+        "locator": "arXiv:2410.17681v1, §4, Conjecture 1, printed p. 10. The explicit weighted kernel and its zero-mode convention appear in §3, p. 7.",
+        "path": "README.md",
+        "prior_credit": "Acosta Babb proposed the conjecture in 2024. Principia Math in Progress supplied an independent written counterexample at (α, M, x) = (2/5, 2, 99/100), available in the cited 27 October 2026 snapshot. TrureTuring issue #22175 records MJ Kang’s MathDB solution on 28 October 2026. The cited TrureTuring Lean theorem refutes the conjecture with a separate witness (1/2, 2, 999/1000). The TrureTuring preregistration was filed on 26 October 2026, before the recorded public appearances of those independent solutions.",
+        "revision": "040fad8ab0be937f1381f4897ec098af788b49d4",
+        "sha256": "41c80dece5d54cd91005238ca279a798fdc066d562c38a8f7ab72a4f32c09948"
+      },
+      "state": "preparing",
+      "target_digest": "17f24769ef2ed5550ce71abe41a2f5dd7102b7a4a611487a2466839bced503bd"
+    }
+  }
 }
