@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The k=0 term gives 1 at x=0. The series is even.",
+      "clause": "bessel-order-zero",
+      "conclusion": "acostaBabbJ0 evaluates J₀ at a real argument.",
+      "definitions": "The standard order-zero series has terms (−x²/4)^k/(k!)². Its factorial denominators agree with the normalization of J₀.",
+      "dependencies": "Mathlib real infinite sums, natural factorial and integer-indexed powers. The separate Lean adaptation identifies the series with the fixed upstream nbessel 0.",
+      "hypotheses": "No restrictions on x are required for the series. The factorial denominators are positive.",
+      "nonvacuity": "The ratio of absolute terms tends to zero for each fixed real x, and the series converges everywhere.",
+      "quantifiers": "The real function is defined for every real argument, including j_m x at every quantified x.",
+      "scope_and_credit": "Acosta Babb v1 §1, pp. 2–3 introduces the order-zero expansion. DLMF §10.2 gives the standard Bessel series.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index zero is unused in the sum and has an assigned value of 0. The strict comparison excludes the previous zero from each successor set.",
+      "clause": "successive-positive-zeros",
+      "conclusion": "Each infimum for a positive index selects the corresponding positive zero in increasing order.",
+      "definitions": "The first infimum is over positive real zeros. Each successive infimum is over the positive real zeros strictly above the previous one.",
+      "dependencies": "Real sInf and the order-zero series. DLMF §10.21(i) records the positive zeros. Analyticity excludes finite accumulation.",
+      "hypotheses": "The classical J₀ zero set has infinitely many positive, simple zeros and no finite accumulation point. Continuity and J₀(0)=1 separate the first zero from 0.",
+      "nonvacuity": "Each of the zero sets used for a positive index has a least element. The pinned Lean proof isolates and identifies the first two as actual roots within rational intervals.",
+      "quantifiers": "Positive natural indices start with 1. The recursion at n+2 uses index n+1.",
+      "scope_and_credit": "Acosta Babb v1 §2, Lemma 2.2, p. 6. The fixed TrureTuring root isolation is evidence for the separate counterexample.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At M=1 the coefficient is 1/2. At x=1 every term contains J₀(j_m)=0. At x=0 each term contains J₀(0)=1.",
+      "clause": "explicit-weighted-kernel",
+      "conclusion": "acostaBabbKernel equals the explicit right-hand sum defining the modified Fejér kernel on p. 7.",
+      "definitions": "The weight uses real division and real exponentiation of the positive j_m. The argument is j_m times x, and the coefficient is 1−m/(M+1).",
+      "dependencies": "Finset.Icc, real division and Real.rpow notation, acostaBabbZero and acostaBabbJ0.",
+      "hypotheses": "The sum is the M≠0 branch. For its indices, 1≤m≤M and M+1 is a positive real denominator.",
+      "nonvacuity": "Every positive M supplies a nonempty finite index set. At M=2 the weights are 2/3 and 1/3.",
+      "quantifiers": "For every positive natural M the sum enumerates each integer m from 1 through M.",
+      "scope_and_credit": "Acosta Babb v1 §3, p. 7. The printed partial sum has a j_m^α weight inside the k-sum. Substituting j_k^α and exchanging summations yields the explicit right-hand sum, also used in §§3–5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The separate branch preserves the value at M=0 and the ordinary sum begins at M=1.",
+      "clause": "zero-mode",
+      "conclusion": "At M=0 the desired inequality follows from 0≤1.",
+      "definitions": "The kernel is the constant 1 for M=0, following the sentence after the weighted display.",
+      "dependencies": "The definition reduces by M=0. A separate Lean audit proves equivalence between the all-natural target and the positive-natural formulation.",
+      "hypotheses": "This branch applies precisely at M=0.",
+      "nonvacuity": "For example at α=0 and x=0 the zero-mode kernel evaluates to 1.",
+      "quantifiers": "The exceptional branch holds for all real α and x.",
+      "scope_and_credit": "Acosta Babb v1 §3, p. 7 specifies the convention. The paper defines ℕ as the positive integers on p. 5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both endpoints of each real interval are included. The Lean refutation uses α=1/2 and an interior x.",
+      "clause": "universal-nonnegativity",
+      "conclusion": "The registered proposition asserts 0≤K_M^α(x) throughout the specified domain.",
+      "definitions": "The kernel is the explicit zero-order weighted kernel with its separately defined M=0 value.",
+      "dependencies": "The target uses only the local kernel definitions and Mathlib. The separately compiled disproof calls AcostaBabbKernelRefutation.result at TrureTuring commit 6c7958c1a9364a81a5d84f1ec67bd3484a2915ea.",
+      "hypotheses": "The exact real inequalities are 0≤α≤1/2 and 0≤x≤1. Positive M covers the entire source range.",
+      "nonvacuity": "The admissible triple (α,M,x)=(1/2,2,999/1000) yields a strictly negative kernel; the proof uses the exact same parameter inequalities.",
+      "quantifiers": "Universal real α, natural M and real x. Both real parameter intervals are closed. The zero-mode branch makes the all-natural quantifier equivalent to the positive-natural one.",
+      "scope_and_credit": "Ryan L. Acosta Babb, arXiv:2410.17681v1, 23 October 2024, §4, Conjecture 1, p. 10. The listed independent written solution and fixed Lean disproof have separate attribution.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c129526a79a8ab1d83a10c98d1e0cc67b9f55976992a11ea221b5e399c2c35ca",
+  "repository": "lean4human/L4H-20261208-132559-349B-AcostaBabbBesselKernelPositivity",
+  "reviewer_operation": "site-review-zjaVVSyp117vph2l-UBbnCFu_LrjhGC5UazrS0CiNug",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed arXiv v1 PDF and HTML give the author and date, zero order and indexing, the explicit weighted sum, the exceptional zero mode and all universal hypotheses. The written partial sum has an index mismatch, resolved in the frozen manuscript by following the explicit weighted formula used in the subsequent argument. The source authored this as Conjecture 1 without a resolution in that version. The English and Chinese publication formulas and the frozen Lean bytes match. Independent Lean compilation establishes exact transfer to the complete fixed upstream disproof. The related coefficient, parity, sign and norm-divergence questions quantify over different objects. The supplied public and administrative catalogs and newer queue contain no equivalent entry besides this publication.",
+  "source_digest": "41c80dece5d54cd91005238ca279a798fdc066d562c38a8f7ab72a4f32c09948",
+  "target_id": "proposition"
+}
