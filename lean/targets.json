@@ -24,6 +24,30 @@
           "value": "原文拟借核的非负性控制截断贝塞尔核的加权 L¹ 范数，以证明更强的系数存在性结论。两个模态即产生负值，足以判定这一前提。相关系数存在性断言是独立问题。"
         }
       },
+      "review": {
+        "boundary_cases": "Both α endpoints and both x endpoints are included. At M=0 the kernel is 1. At x=1 the kernel for M>0 vanishes termwise.",
+        "correspondence": {
+          "conclusion": "The proposition requires nonnegativity everywhere on the source domain. The zero-mode branch satisfies it identically.",
+          "correspondence": "The frozen README, both translations and Target.lean preserve the same kernel, domains and sign, including the convention at M=0.",
+          "definitions": "The order-zero J series and recursively selected least positive roots give precisely J₀ and j_m. Section 3, p. 7 supplies the explicit weighted sum and K₀^α=1.",
+          "hypotheses": "The two real intervals are unchanged. The paper uses positive M. Lean includes zero with the source's constant kernel convention.",
+          "reviewer": "site-review-zjaVVSyp117vph2l-UBbnCFu_LrjhGC5UazrS0CiNug",
+          "scope": "The scope is the single order-zero conjecture from the arXiv v1 §4 anchor. The later journal version places its display in the ν=0 section. The other v1 conjectures concern coefficient existence and parity.",
+          "source_statement": "Acosta Babb v1 §4, Conjecture 1, p. 10 asserts K_M^α(x)≥0 for real α∈[0,1/2], positive integer M and real x∈[0,1]."
+        },
+        "dependencies": "Mathlib supplies real powers, sums and order. The mathematical interpretation of the zeros uses the classical analytic series and its positive zero set. The target itself contains no conjectural assumptions.",
+        "domains": "Real α and x, natural M with a separate trivial zero case, and positive integer indices m≤M. All terms of the sum are real.",
+        "evidence": {
+          "audit_sha256": "60f1663b43612443a90f70667518c332a1962f2c8d91dbc190203243ee3ce470",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c129526a79a8ab1d83a10c98d1e0cc67b9f55976992a11ea221b5e399c2c35ca"
+        },
+        "nonvacuity": "The classical order-zero zeros form an infinite, isolated increasing sequence. The intervals are nonempty. The formal counterexample lies inside the declared domain and identifies its first two roots.",
+        "preparer": "site-publication-040fad8ab0be937f1381f4897ec098af788b49d4",
+        "reviewer": "site-review-zjaVVSyp117vph2l-UBbnCFu_LrjhGC5UazrS0CiNug",
+        "source_sha256": "41c80dece5d54cd91005238ca279a798fdc066d562c38a8f7ab72a4f32c09948",
+        "target_digest": "17f24769ef2ed5550ce71abe41a2f5dd7102b7a4a611487a2466839bced503bd"
+      },
       "source": {
         "authors": [
           "Ryan L. Acosta Babb"
@@ -34,7 +58,7 @@
         "revision": "040fad8ab0be937f1381f4897ec098af788b49d4",
         "sha256": "41c80dece5d54cd91005238ca279a798fdc066d562c38a8f7ab72a4f32c09948"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "17f24769ef2ed5550ce71abe41a2f5dd7102b7a4a611487a2466839bced503bd"
     }
   }
