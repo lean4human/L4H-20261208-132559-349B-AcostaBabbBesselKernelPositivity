@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$J_0$ is the Bessel function of the first kind of order zero.",
+      "id": "bessel-order-zero",
+      "lean_fragment": "∑' k : ℕ, (-(x ^ 2) / 4) ^ k / (k.factorial : ℝ) ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $m\\geq1$, $j_m$ is its $m$th positive zero in increasing order.",
+      "id": "successive-positive-zeros",
+      "lean_fragment": "  | 1 => sInf {x : ℝ | 0 < x ∧ acostaBabbJ0 x = 0}\n  | n + 2 => sInf {x : ℝ | 0 < x ∧ acostaBabbZero (n + 1) < x ∧ acostaBabbJ0 x = 0}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "K_M^\\alpha(x)=\\sum_{m=1}^M\\left(1-\\frac{m}{M+1}\\right)j_m^\\alpha J_0(j_mx).",
+      "id": "explicit-weighted-kernel",
+      "lean_fragment": "∑ m ∈ Finset.Icc 1 M,\n      (1 - (m : ℝ) / ((M : ℝ) + 1)) * (acostaBabbZero m) ^ α *\n        acostaBabbJ0 (acostaBabbZero m * x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $K_0^\\alpha(x)=1$.",
+      "id": "zero-mode",
+      "lean_fragment": "if M = 0 then 1 else",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $K_M^\\alpha(x)\\geq0$ for every real $0\\leq\\alpha\\leq\\frac12$, every integer $M\\geq1$, and every $x\\in[0,1]$?",
+      "id": "universal-nonnegativity",
+      "lean_fragment": "∀ α : ℝ, 0 ≤ α → α ≤ (1 : ℝ) / 2 →\n    ∀ (M : ℕ) (x : ℝ), 0 ≤ x → x ≤ 1 → 0 ≤ acostaBabbKernel α M x",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-040fad8ab0be937f1381f4897ec098af788b49d4",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target formalizes the explicit weighted sum, the ordered positive zeros and the complete closed parameter ranges. At exponent 1/2, the fixed Lean counterexample with M=2 and x=999/1000 settles the conjecture.",
+      "credit": "Ryan L. Acosta Babb posed Conjecture 1 in arXiv:2410.17681v1 in 2024. Principia Math in Progress gave a written two-mode counterexample in the cited public snapshot of 27 October 2026. TrureTuring issue #22175 records MJ Kang’s 28 October MathDB solution. The TrureTuring Lean theorem uses a separate witness.",
+      "motivation": "The author proposed positivity of the weighted order-zero Bessel kernel to control weighted L¹ norms in stronger Bessel–Fourier coefficient constructions.",
+      "statement": "For integers $M\\geq1$, define\n$$\nK_M^\\alpha(x)=\\sum_{m=1}^M\\left(1-\\frac{m}{M+1}\\right)j_m^\\alpha J_0(j_mx).\n$$\nSet $K_0^\\alpha(x)=1$. Is $K_M^\\alpha(x)\\geq0$ for every real $0\\leq\\alpha\\leq\\frac12$, every integer $M\\geq1$, and every $x\\in[0,1]$? The zero-mode convention also gives nonnegativity for $M=0$.",
+      "title": "Acosta Babb’s Conjecture 1 on weighted Bessel kernel nonnegativity"
+    },
+    "zh": {
+      "contribution": "冻结目标保留显式加权和、递增正零点与全部参数端点。固定 Lean 反例取 α=1/2、M=2、x=999/1000，否定完整猜想。",
+      "credit": "Ryan L. Acosta Babb 于 2024 年在 arXiv:2410.17681v1 提出猜想 1。Principia Math in Progress 的 2026 年 10 月 27 日公开快照给出书面反例。TrureTuring 议题 #22175 记载 MJ Kang 于 10 月 28 日发表 MathDB 解答。TrureTuring 的 Lean 定理使用另一反例。",
+      "motivation": "原文提出零阶加权贝塞尔核的非负性，旨在控制加权 L¹ 范数并构造满足更强条件的贝塞尔–傅里叶系数。",
+      "statement": "对整数 $M\\geq1$，定义\n$$\nK_M^\\alpha(x)=\\sum_{m=1}^M\\left(1-\\frac{m}{M+1}\\right)j_m^\\alpha J_0(j_mx).\n$$\n另设 $K_0^\\alpha(x)=1$。是否对每个实数 $0\\leq\\alpha\\leq\\frac12$、每个整数 $M\\geq1$ 和每个 $x\\in[0,1]$ 都有 $K_M^\\alpha(x)\\geq0$？按零模约定，$M=0$ 时也有非负性。",
+      "title": "Acosta Babb 猜想 1：加权贝塞尔核的非负性"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-132559-349B-AcostaBabbBesselKernelPositivity",
+  "review_scope": {
+    "boundary_cases": "Both α endpoints and both x endpoints are included. At M=0 the kernel is 1. At x=1 the kernel for M>0 vanishes termwise.",
+    "correspondence": {
+      "conclusion": "The proposition requires nonnegativity everywhere on the source domain. The zero-mode branch satisfies it identically.",
+      "correspondence": "The frozen README, both translations and Target.lean preserve the same kernel, domains and sign, including the convention at M=0.",
+      "definitions": "The order-zero J series and recursively selected least positive roots give precisely J₀ and j_m. Section 3, p. 7 supplies the explicit weighted sum and K₀^α=1.",
+      "hypotheses": "The two real intervals are unchanged. The paper uses positive M. Lean includes zero with the source's constant kernel convention.",
+      "reviewer": "site-review-zjaVVSyp117vph2l-UBbnCFu_LrjhGC5UazrS0CiNug",
+      "scope": "The scope is the single order-zero conjecture from the arXiv v1 §4 anchor. The later journal version places its display in the ν=0 section. The other v1 conjectures concern coefficient existence and parity.",
+      "source_statement": "Acosta Babb v1 §4, Conjecture 1, p. 10 asserts K_M^α(x)≥0 for real α∈[0,1/2], positive integer M and real x∈[0,1]."
+    },
+    "dependencies": "Mathlib supplies real powers, sums and order. The mathematical interpretation of the zeros uses the classical analytic series and its positive zero set. The target itself contains no conjectural assumptions.",
+    "domains": "Real α and x, natural M with a separate trivial zero case, and positive integer indices m≤M. All terms of the sum are real.",
+    "nonvacuity": "The classical order-zero zeros form an infinite, isolated increasing sequence. The intervals are nonempty. The formal counterexample lies inside the declared domain and identifies its first two roots.",
+    "preparer": "site-publication-040fad8ab0be937f1381f4897ec098af788b49d4",
+    "reviewer": "site-review-zjaVVSyp117vph2l-UBbnCFu_LrjhGC5UazrS0CiNug",
+    "source_sha256": "41c80dece5d54cd91005238ca279a798fdc066d562c38a8f7ab72a4f32c09948",
+    "target_digest": "17f24769ef2ed5550ce71abe41a2f5dd7102b7a4a611487a2466839bced503bd"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ryan L. Acosta Babb"
+    ],
+    "locator": "arXiv:2410.17681v1, §4, Conjecture 1, printed p. 10. The explicit weighted kernel and its zero-mode convention appear in §3, p. 7.",
+    "path": "README.md",
+    "prior_credit": "Acosta Babb proposed the conjecture in 2024. Principia Math in Progress supplied an independent written counterexample at (α, M, x) = (2/5, 2, 99/100), available in the cited 27 October 2026 snapshot. TrureTuring issue #22175 records MJ Kang’s MathDB solution on 28 October 2026. The cited TrureTuring Lean theorem refutes the conjecture with a separate witness (1/2, 2, 999/1000). The TrureTuring preregistration was filed on 26 October 2026, before the recorded public appearances of those independent solutions.",
+    "revision": "040fad8ab0be937f1381f4897ec098af788b49d4",
+    "sha256": "41c80dece5d54cd91005238ca279a798fdc066d562c38a8f7ab72a4f32c09948"
+  },
+  "source_digest": "41c80dece5d54cd91005238ca279a798fdc066d562c38a8f7ab72a4f32c09948",
+  "sources": {
+    "README.md": {
+      "sha256": "41c80dece5d54cd91005238ca279a798fdc066d562c38a8f7ab72a4f32c09948"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.SpecialFunctions.Pow.Real\n\n/-- The real Bessel function of the first kind of order zero. -/\nnoncomputable def acostaBabbJ0 (x : ℝ) : ℝ :=\n  ∑' k : ℕ, (-(x ^ 2) / 4) ^ k / (k.factorial : ℝ) ^ 2\n\n/-- The positive zeros of J₀ in increasing order, indexed from one. -/\nnoncomputable def acostaBabbZero : ℕ → ℝ\n  | 0 => 0\n  | 1 => sInf {x : ℝ | 0 < x ∧ acostaBabbJ0 x = 0}\n  | n + 2 => sInf {x : ℝ | 0 < x ∧ acostaBabbZero (n + 1) < x ∧ acostaBabbJ0 x = 0}\n\n/-- The explicit weighted display in §3, including the stated zero-mode convention. -/\nnoncomputable def acostaBabbKernel (α : ℝ) (M : ℕ) (x : ℝ) : ℝ :=\n  if M = 0 then 1 else\n    ∑ m ∈ Finset.Icc 1 M,\n      (1 - (m : ℝ) / ((M : ℝ) + 1)) * (acostaBabbZero m) ^ α *\n        acostaBabbJ0 (acostaBabbZero m * x)\n\n/-- Acosta Babb, arXiv:2410.17681v1, §4, Conjecture 1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ α : ℝ, 0 ≤ α → α ≤ (1 : ℝ) / 2 →\n    ∀ (M : ℕ) (x : ℝ), 0 ≤ x → x ≤ 1 → 0 ≤ acostaBabbKernel α M x\n",
+    "state": "preparing",
+    "target_digest": "17f24769ef2ed5550ce71abe41a2f5dd7102b7a4a611487a2466839bced503bd"
+  },
+  "target_id": "proposition"
+}
